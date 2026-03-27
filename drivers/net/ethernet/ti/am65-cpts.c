@@ -126,7 +126,14 @@ struct am65_cpts_regs {
 
 /* EVENT_2_REG */
 #define AM65_CPTS_EVENT_2_REG_DOMAIN_MASK	(0xFF)
-#define AM65_CPTS_EVENT_2_REG_DOMAIN_SHIFT	(0)
+#define AM65_CPTS_EVENT_2_REG_DOMAIN_SHIFT     (0)
+
+/*
+ * Fixed GENF period for static mapping.
+ * Adjust these values to change the generated period.
+ */
+#define SECONDOFPERIOD         0
+#define NANOSECONDOFPERIOD     1000000
 
 enum {
 	AM65_CPTS_EV_PUSH,	/* Time Stamp Push Event */
@@ -704,8 +711,8 @@ static int am65_cpts_pps_enable(struct am65_cpts *cpts, int on)
 
 		ns = am65_cpts_gettime(cpts, NULL);
 		ts = ns_to_timespec64(ns);
-		rq.perout.period.sec = 1;
-		rq.perout.period.nsec = 0;
+		rq.perout.period.sec = SECONDOFPERIOD;
+		rq.perout.period.nsec = NANOSECONDOFPERIOD;
 		rq.perout.start.sec = ts.tv_sec + 2;
 		rq.perout.start.nsec = 0;
 		rq.perout.index = cpts->pps_genf_idx;
